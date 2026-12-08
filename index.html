@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulas Sahillioglu | Software Developer</title>
+  <meta name="description" content="Portfolio of Ulas Sahillioglu, software developer working on game development and web applications.">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6b6b70;
+      --accent: #2b4c7e;
+      --border: #e4e4e0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121214;
+        --surface: #1b1b1f;
+        --text: #ececec;
+        --muted: #9a9aa2;
+        --accent: #8fb0e0;
+        --border: #2a2a30;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 18px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 96px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .role {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    p + p { margin-top: 16px; }
+
+    .project {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project:last-child { border-bottom: none; padding-bottom: 0; }
+    .project:first-child { padding-top: 0; }
+
+    .project h3 {
+      font-weight: 400;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .project .meta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .project p { color: var(--text); }
+
+    .skills {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills li {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .contact p { font-size: 1.05rem; }
+
+    footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      header { padding: 64px 0 40px; }
+      header h1 { font-size: 2.1rem; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Ulas Sahillioglu</h1>
+      <p class="role">Software Developer</p>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/ulassahillioglu" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>I am an independent software developer building games and web applications. I work on both personal and freelance projects, and I enjoy taking an idea from first prototype to a finished, polished product.</p>
+        <p>I am looking for backend developer roles in the Argentina, Netherlands, Norway, Denmark, and the United Kingdom, with a focus on .NET and ASP.NET. I work comfortably in English and Turkish.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Selected Work</h2>
+
+        <article class="project">
+          <h3>Social Rating App</h3>
+          <div class="meta">Django &middot; Python &middot; Authentication</div>
+          <p>A web application where users rate each other anonymously across categories such as teamwork, communication, and reliability. Administrators manage the categories, and each profile shows aggregated scores from the ratings it received. <a href="https://github.com/ulassahillioglu/rating-app" target="_blank" rel="noopener">View on GitHub</a></p>
+        </article>
+
+        <article class="project">
+          <h3>SMM Tools</h3>
+          <div class="meta">Flask &middot; Bootstrap &middot; Python</div>
+          <p>A collection of social media tools, including a Facebook link extractor, a YouTube views counter, and a Twitch clips link extractor, with documentation on each platform. <a href="https://www.yoursmmtools.com" target="_blank" rel="noopener">Visit yoursmmtools.com</a></p>
+        </article>
+
+        <article class="project">
+          <h3>E-Commerce Product API</h3>
+          <div class="meta">Django &middot; Django REST Framework &middot; Python</div>
+          <p>A REST API serving a catalog of products across categories such as PC components, electronics, clothing, and souvenirs, with price, stock, and order data. <a href="https://ulassahillioglu.pythonanywhere.com/" target="_blank" rel="noopener">View the API</a></p>
+        </article>
+
+        <article class="project">
+          <h3>E-Commerce Shop</h3>
+          <div class="meta">Angular &middot; TypeScript</div>
+          <p>A front-end online shop built with Angular, with a product catalog that connects to the Django product API. <a href="https://ulassahillioglu.github.io/E-Commerce-Shop-Angular/" target="_blank" rel="noopener">View the shop</a></p>
+        </article>
+
+        <article class="project">
+          <h3>Rootera Hair Clinic</h3>
+          <div class="meta">Next.js 16 &middot; React &middot; TypeScript &middot; Prisma &middot; Tailwind CSS &middot; NextAuth.js</div>
+          <p>A full-stack website for a hair treatment clinic in Istanbul, with 15 pages in Turkish and English. It presents treatments, doctors, a blog, and an online consultation form, and it is designed to make it easy for visitors to get in touch. The site includes a custom admin panel for managing content, with localized content stored per language, and secure handling of patient photo uploads. The site is self-hosted on a home server and served over HTTPS via Tailscale Funnel. <a href="https://horizon-demo.tail35f94b.ts.net/tr" target="_blank" rel="noopener">View the site</a></p>
+        </article>
+
+        <article class="project">
+          <h3>English Flow Flash App</h3>
+          <div class="meta">Flutter &middot; Dart</div>
+          <p>A mobile flashcard application for practicing English, built with Flutter for both Android and iOS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <ul class="skills">
+          <li>C#</li>
+          <li>.NET</li>
+          <li>ASP.NET</li>
+          <li>Python</li>
+          <li>Django</li>
+          <li>Flask</li>
+          <li>Angular</li>
+          <li>JavaScript</li>
+          <li>Bootstrap</li>
+          <li>HTML &amp; CSS</li>
+          <li>Flutter</li>
+          <li>Git</li>
+          <li>Linux Administration</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact">
+        <h2>Contact</h2>
+        <p>Open to freelance work and collaboration. Get in touch at <a href="mailto:ulas.sahillioglu@gmail.com">ulas.sahillioglu@gmail.com</a>, or find my code on <a href="https://github.com/ulassahillioglu" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Ulas Sahillioglu
+    </div>
+  </footer>
+
+</body>
+</html>
