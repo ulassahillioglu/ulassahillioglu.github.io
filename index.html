@@ -142,11 +142,49 @@
       color: var(--muted);
     }
 
+    .to-top {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .to-top.is-visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .to-top[hidden] { display: none; }
+
+    .to-top:hover { border-color: var(--accent); }
+    .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
     @media (max-width: 600px) {
       body { font-size: 17px; }
       header { padding: 64px 0 40px; }
       header h1 { font-size: 2.1rem; }
       section { padding: 40px 0; }
+      .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .to-top { transition: none; }
     }
   </style>
 </head>
@@ -171,13 +209,19 @@
       <div class="container">
         <h2>About</h2>
         <p>I am an independent software developer building games and web applications. I work on both personal and freelance projects, and I enjoy taking an idea from first prototype to a finished, polished product.</p>
-        <p>I am looking for backend developer roles in the Argentina, Netherlands, Norway, Denmark, and the United Kingdom, with a focus on .NET and ASP.NET. I work comfortably in English and Turkish.</p>
+        <p>I am looking for backend developer roles in Argentina, Norway, the Netherlands, Denmark, and the United Kingdom, working with Python (FastAPI, Django), C# (.NET, ASP.NET), and serverless cloud services. I work comfortably in English and Turkish.</p>
       </div>
     </section>
 
     <section id="projects">
       <div class="container">
         <h2>Selected Work</h2>
+
+        <article class="project">
+          <h3>Orvyx — Neon Stack</h3>
+          <div class="meta">Flutter &middot; Dart &middot; Firebase &middot; Cloud Functions &middot; Realtime Database</div>
+          <p>A neon block-stacking game published on Google Play, with global and country leaderboards, Google sign-in, daily challenges, and cross-device score sync. Behind the app is a serverless backend: Firebase Cloud Functions in Node.js moderate usernames, Realtime Database security rules are covered by 85 automated checks, and over 600 tests pass before each release. <a href="https://play.google.com/store/apps/details?id=com.rlyethixsoftware.orvyx" target="_blank" rel="noopener">Google Play</a> &middot; <a href="https://github.com/ulassahillioglu/orvyx" target="_blank" rel="noopener">GitHub</a></p>
+        </article>
 
         <article class="project">
           <h3>Social Rating App</h3>
@@ -226,6 +270,7 @@
           <li>ASP.NET</li>
           <li>Python</li>
           <li>Django</li>
+          <li>FastAPI</li>
           <li>Flask</li>
           <li>Angular</li>
           <li>JavaScript</li>
@@ -251,6 +296,36 @@
       &copy; 2026 Ulas Sahillioglu
     </div>
   </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      const button = document.querySelector('.to-top');
+      if (!button) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      button.hidden = false;
+
+      const update = () => {
+        button.classList.toggle('is-visible', window.scrollY > 480);
+      };
+
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+
+      button.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
